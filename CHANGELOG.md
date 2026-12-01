@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- New `label` slot wraps the row name, so a host can add a tooltip or a double click handler without drawing the label itself.
+
 ## 0.3.2
 
 Problems are a tree feature.

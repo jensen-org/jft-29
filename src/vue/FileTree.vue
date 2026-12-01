@@ -373,6 +373,7 @@ const slots = defineSlots<{
   leading?(props: { row: Row; node: TreeNode; selected: boolean }): unknown;
   row?(props: { row: Row; node: TreeNode; selected: boolean }): unknown;
   icon?(props: { row: Row; node: TreeNode; expanded: boolean; url: string | undefined }): unknown;
+  label?(props: { row: Row; node: TreeNode }): unknown;
   badge?(props: {
     node: TreeNode;
     decoration?: Decoration;
@@ -837,9 +838,11 @@ defineExpose({ tree, scrollToPath, focus });
             </slot>
             <template v-else>
               <span class="jft-label" :data-tone="toneOf(entries[index]!.row!)">
-                <template v-for="(part, at) in entries[index]!.row!.chain" :key="part.path">
-                  <span v-if="at > 0" class="jft-chain-sep">/</span>{{ part.name }}
-                </template>
+                <slot name="label" :row="entries[index]!.row!" :node="entries[index]!.row!.node">
+                  <template v-for="(part, at) in entries[index]!.row!.chain" :key="part.path">
+                    <span v-if="at > 0" class="jft-chain-sep">/</span>{{ part.name }}
+                  </template>
+                </slot>
               </span>
               <span v-if="entries[index]!.row!.loading" class="jft-spinner" aria-hidden="true" />
               <span class="jft-trailing">
