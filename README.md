@@ -240,7 +240,7 @@ plugin's `extensions` and `fileNames` options for anything project specific.
 **Events:** `open`, `select`, `contextmenu`, `error`, `dragstart`, `drop`, `created`, `renamed`, `moved`,
 `removed`, `deleteRequest`, `changed`.
 
-**Slots:** `toolbar`, `leading`, `icon`, `badge`, `row`, `edit-input`, `empty`, `error`.
+**Slots:** `toolbar`, `leading`, `icon`, `label`, `badge`, `row`, `edit-input`, `empty`, `error`.
 
 **Exposed:** `tree`, `scrollToPath`, `focus`.
 
