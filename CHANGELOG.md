@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- New `indentGuides` prop draws a line down each open folder. Its colour is `--jft-guide`.
+
 ## 0.3.3
 
 - New `label` slot wraps the row name, so a host can add a tooltip or a double click handler without drawing the label itself.

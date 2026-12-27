@@ -45,6 +45,17 @@ describe("<FileTree>", () => {
     expect(file?.attributes("aria-expanded")).toBeUndefined();
   });
 
+  it("draws indent guides only when asked, one level per row depth", async () => {
+    const { wrapper, tree } = await mounted({ indentGuides: true });
+    await tree.expand("/p/src");
+    await flushPromises();
+    expect(wrapper.find("[data-indent-guides]").exists()).toBe(true);
+    const nested = wrapper.find('[data-path="/p/src/a.ts"]').element as HTMLElement;
+    expect(nested.style.getPropertyValue("--jft-depth")).toBe("1");
+    const plain = await mounted();
+    expect(plain.wrapper.find("[data-indent-guides]").exists()).toBe(false);
+  });
+
   it("renders no title and no toolbar unless the parent supplies one", async () => {
     const { wrapper } = await mounted();
     expect(wrapper.find(".jft-toolbar").exists()).toBe(false);

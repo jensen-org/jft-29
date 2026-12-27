@@ -8,6 +8,7 @@
   --jft-focus: #3884ff;
   --jft-drop: rgb(56 132 255 / 0.28);
   --jft-border: rgb(128 128 128 / 0.25);
+  --jft-guide: var(--jft-border);
   --jft-font: inherit;
   --jft-tone-added: light-dark(#2da44e, #3fb950);
   --jft-tone-modified: light-dark(#bf8700, #d29922);
@@ -150,6 +151,22 @@
   white-space: nowrap;
   cursor: default;
   user-select: none;
+}
+
+[data-indent-guides] .jft-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: calc(var(--jft-depth, 0) * var(--jft-indent));
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 7px,
+    var(--jft-guide) 7px 8px,
+    transparent 8px var(--jft-indent)
+  );
+  pointer-events: none;
 }
 
 .jft-row:hover {

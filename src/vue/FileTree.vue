@@ -52,6 +52,7 @@ const props = withDefaults(
     folderIcons?: boolean;
     rowHeight?: number;
     indent?: number;
+    indentGuides?: boolean;
     label?: string;
   }>(),
   { rowHeight: 24, indent: 4, label: "Files", iconVariant: "dark", showProblems: true },
@@ -706,6 +707,7 @@ defineExpose({ tree, scrollToPath, focus });
       :aria-activedescendant="activeDescendant"
       :aria-busy="rootState === 'loading' || undefined"
       :style="{ '--jft-row-height': `${rowHeight}px`, '--jft-indent': `${indent}px` }"
+      :data-indent-guides="indentGuides || undefined"
       @scroll.passive="onScroll"
       @keydown="onKeydown"
       @contextmenu="onContext($event, null)"
@@ -777,6 +779,7 @@ defineExpose({ tree, scrollToPath, focus });
               top: `${index * rowHeight}px`,
               height: `${rowHeight}px`,
               paddingLeft: `${(entries[index]?.row?.depth ?? 0) * indent + 4}px`,
+              '--jft-depth': entries[index]?.row?.depth ?? 0,
             }"
             @click="onRowClick($event, entries[index]!.row!)"
             @dblclick="onRowDouble(entries[index]!.row!)"
